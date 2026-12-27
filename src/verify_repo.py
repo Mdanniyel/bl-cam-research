@@ -38,6 +38,7 @@ def main() -> int:
         "outputs/figures",
         "paper/template.md",
         "paper/draft.md",
+        "paper/draft_en.md",
         "paper/limitations.md",
     ]
     for rel in required_paths:
@@ -59,33 +60,31 @@ def main() -> int:
         if manifest.get("errors"):
             warnings.append(f"Manifest logged {len(manifest['errors'])} download warning(s)/error(s); ensure documented in limitations.md")
 
-    # 3. Verify BibTeX citation keys referenced in paper/draft.md
+    # 3. Verify BibTeX citation keys and figures referenced in both drafts
     bib_path = ROOT / "literature/references.bib"
-    draft_path = ROOT / "paper/draft.md"
-    if bib_path.exists() and draft_path.exists():
+    if bib_path.exists():
         bib_text = bib_path.read_text(encoding="utf-8")
         bib_keys = set(re.findall(r"@\w+\{([^,\s]+),", bib_text))
-        draft_text = draft_path.read_text(encoding="utf-8")
+        for draft_rel in ("paper/draft.md", "paper/draft_en.md"):
+            draft_path = ROOT / draft_rel
+            if not draft_path.exists():
+                continue
+            draft_text = draft_path.read_text(encoding="utf-8")
+            cited_keys = set(re.findall(r"\[@([a-zA-Z0-9_]+)\]", draft_text))
+            cited_keys.update(re.findall(r"\\cite\{([a-zA-Z0-9_]+)\}", draft_text))
+            for grp in re.findall(r"\[([^\]]*@[^\]]+)\]", draft_text):
+                cited_keys.update(re.findall(r"@([a-zA-Z0-9_]+)", grp))
+            missing_keys = sorted(cited_keys - bib_keys)
+            if missing_keys:
+                errors.append(f"Citation keys in {draft_rel} missing from references.bib: {missing_keys}")
+            print(f"[{draft_rel}] Citations verified: {len(cited_keys)} cited / {len(bib_keys)} available")
 
-        cited_keys = set(re.findall(r"\[@([a-zA-Z0-9_]+)\]", draft_text))
-        cited_keys.update(re.findall(r"\\cite\{([a-zA-Z0-9_]+)\}", draft_text))
-        # Also detect `[@a; @b]` style
-        for grp in re.findall(r"\[([^\]]*@[^\]]+)\]", draft_text):
-            cited_keys.update(re.findall(r"@([a-zA-Z0-9_]+)", grp))
-
-        missing_keys = sorted(cited_keys - bib_keys)
-        if missing_keys:
-            errors.append(f"Citation keys in draft missing from references.bib: {missing_keys}")
-        print(f"Citations verified: {len(cited_keys)} cited / {len(bib_keys)} available in references.bib")
-
-        # 4. Verify figure paths referenced in draft.md
-        img_refs = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", draft_text)
-        for img_ref in img_refs:
-            # Resolve relative to paper/
-            resolved = (draft_path.parent / img_ref).resolve()
-            if not resolved.exists():
-                errors.append(f"Missing figure referenced in draft.md: {img_ref} -> {resolved}")
-        print(f"Figures verified: {len(img_refs)} embedded references checked")
+            img_refs = re.findall(r"!\[[^\]]*\]\(([^)]+)\)", draft_text)
+            for img_ref in img_refs:
+                resolved = (draft_path.parent / img_ref).resolve()
+                if not resolved.exists():
+                    errors.append(f"Missing figure referenced in {draft_rel}: {img_ref} -> {resolved}")
+            print(f"[{draft_rel}] Figures verified: {len(img_refs)} embedded references checked")
 
     if warnings:
         print("\nWARNINGS:")

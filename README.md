@@ -15,7 +15,8 @@ All numerical results, tables, and figures in [`paper/draft.md`](paper/draft.md)
 | Analysis Pipeline (`src/analyze_data.py`) | Complete | Produces `outputs/metrics.json`, processed CSVs, and 6 figures |
 | Paper Template (`paper/template.md`) | Complete | Includes inline `<!-- source: ... -->` traceability tags |
 | Limitations Audit (`paper/limitations.md`) | Complete | Explicitly audits missing sectors, cadence, crowding, and preliminary steps |
-| Hebrew Draft (`paper/draft.md`) | Ready for Review | Grounded strictly in `outputs/metrics.json` and `literature/references.bib` |
+| Hebrew Draft (`paper/draft.md`) | Complete (Markdown) | Grounded strictly in `outputs/metrics.json` and `literature/references.bib` |
+| English Draft (`paper/draft_en.md`) | Complete (Markdown) | Parallel English version matching `paper/draft.md` |
 
 ## Repository Layout
 
