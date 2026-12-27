@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27T20:03:49.479486+00:00",
+  "generated_at_utc": "2026-12-27T20:15:56.767682+00:00",
   "targets": [
     {
       "target_name": "BL Cam",
@@ -78,74 +78,68 @@
     {
       "path": "data/raw/gaia/gaia_dr3_targets.csv",
       "source": "ESA Gaia DR3 TAP",
-      "retrieved_at_utc": "2026-12-27T20:04:22.664044+00:00",
-      "size_bytes": 1517,
-      "sha256": "447eb08edba67d97866e0042405e4f5e2b1835c6c64604e15ce91faf655505ac"
+      "retrieved_at_utc": "2026-12-27T20:15:56.767682+00:00",
+      "size_bytes": 1750,
+      "sha256": "6d699d4487e0b20abc792de19454d9d5666f1b60fc2134aee5c720052eda5cfb"
     },
     {
       "path": "data/raw/gaia/tic_metadata.csv",
       "source": "MAST/TIC v8",
-      "retrieved_at_utc": "2026-12-27T20:03:49.479486+00:00",
+      "retrieved_at_utc": "2026-12-27T20:15:56.767682+00:00",
       "size_bytes": 554,
       "sha256": "1da6c2073a689fc2d0e6686950be0be608f22eb2635d56f3aa8ae0893b3d9eed"
     },
     {
       "path": "data/raw/tess/bl_cam_tess2019331140908-s0019-0000000392774261-0164-s_lc.fits",
       "source": "MAST/TESS",
-      "retrieved_at_utc": "2026-12-27T20:03:49.479486+00:00",
+      "retrieved_at_utc": "2026-12-27T20:15:56.767682+00:00",
       "size_bytes": 1834560,
       "sha256": "226334e3f09801c341104c32dda3f3895eb2ade2c0bf25412e119d3b2966b7c9"
     },
     {
       "path": "data/raw/tess/bl_cam_tic392774261_available_products.csv",
       "source": "MAST/TESS product inventory",
-      "retrieved_at_utc": "2026-12-27T20:03:49.479486+00:00",
+      "retrieved_at_utc": "2026-12-27T20:15:56.767682+00:00",
       "size_bytes": 265,
       "sha256": "849e32aced90ed4b0c1d1e6512059730648e7b72af3e75c1514c37bd7c26b6ab"
     },
     {
       "path": "data/raw/tess/cy_aqr_tess2021232031932-s0042-0000000422412568-0213-s_lc.fits",
       "source": "MAST/TESS",
-      "retrieved_at_utc": "2026-12-27T20:03:49.479486+00:00",
+      "retrieved_at_utc": "2026-12-27T20:15:56.767682+00:00",
       "size_bytes": 1863360,
       "sha256": "0da060dededb6f35ea794124a5a962e9492490d8f601270b6778aa73d9ce5c40"
     },
     {
       "path": "data/raw/tess/cy_aqr_tic422412568_available_products.csv",
       "source": "MAST/TESS product inventory",
-      "retrieved_at_utc": "2026-12-27T20:03:49.479486+00:00",
+      "retrieved_at_utc": "2026-12-27T20:15:56.767682+00:00",
       "size_bytes": 265,
       "sha256": "b397e77735bad14f311d677458a9fbcbef09eccb459d305d1e5b5fd5d9be3e72"
     },
     {
       "path": "data/raw/tess/sx_phe_tess2018234235059-s0002-0000000224285325-0121-s_lc.fits",
       "source": "MAST/TESS",
-      "retrieved_at_utc": "2026-12-27T20:03:49.479486+00:00",
+      "retrieved_at_utc": "2026-12-27T20:15:56.767682+00:00",
       "size_bytes": 2004480,
       "sha256": "28387e336b45df059197fa8790e65ae1de63c3b39b833cc54819dad6e83893f7"
     },
     {
       "path": "data/raw/tess/sx_phe_tic224285325_available_products.csv",
       "source": "MAST/TESS product inventory",
-      "retrieved_at_utc": "2026-12-27T20:03:49.479486+00:00",
+      "retrieved_at_utc": "2026-12-27T20:15:56.767682+00:00",
       "size_bytes": 480,
       "sha256": "64938ab9a1e3c84c3924621a853688f2f959ed1d157e71f62d1d73ddf89f286c"
     },
     {
       "path": "data/raw/ztf/bl_cam_ztf_gr.csv",
       "source": "IRSA/ZTF",
-      "retrieved_at_utc": "2026-12-27T20:03:49.479486+00:00",
+      "retrieved_at_utc": "2026-12-27T20:15:56.767682+00:00",
       "size_bytes": 139125,
       "sha256": "3e421461ee8af3ad149ac96679e384b9078a3ee3597d7e757222352d598b47e3"
     }
   ],
   "errors": [
-    {
-      "target": "BL Cam",
-      "source": "Gaia DR3 TAP",
-      "url": "https://gea.esac.esa.int/tap-server/tap/sync?REQUEST=doQuery&LANG=ADQL&FORMAT=csv&QUERY=SELECT+TOP+1+source_id%2C+ra%2C+dec%2C+parallax%2C+parallax_error%2C+pmra%2C+pmdec%2C+phot_g_mean_mag%2C+phot_bp_mean_mag%2C+phot_rp_mean_mag%2C+bp_rp%2C+teff_gspphot%2C+logg_gspphot%2C+mh_gspphot%2C+ruwe%2C+radial_velocity%2C+radial_velocity_error+FROM+gaiadr3.gaia_source+WHERE+1%3DCONTAINS%28POINT%28%27ICRS%27%2C+ra%2C+dec%29%2C+CIRCLE%28%27ICRS%27%2C+56.8328220%2C+63.3783740%2C+0.01%29%29+ORDER+BY+phot_g_mean_mag+ASC",
-      "error": "Failed after 2 attempts"
-    },
     {
       "target": "DY Peg",
       "source": "MAST/TESS",

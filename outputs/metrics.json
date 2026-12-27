@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-27T20:04:38.437564+00:00",
+  "generated_at_utc": "2026-12-27T20:16:24.870294+00:00",
   "targets": {},
   "bl_cam_tess_sectors": [
     {
@@ -130,7 +130,7 @@
       "local_noise_mmag": 0.1845499211056643,
       "snr": 13.14262361959331,
       "rms_residual_mmag": 9.48881786052673,
-      "classification_prelim": "2*f0_harmonic",
+      "classification_prelim": "comb_candidate(f1+f3)",
       "status": "preliminary_unverified"
     }
   ],
@@ -160,7 +160,8 @@
         "mag_std": 0.12402275236825261,
         "ls_best_freq_20_30_cd": 25.57682158576653,
         "ls_best_period_d": 0.039097899504311306,
-        "ls_fap": 8.091300774907743e-292
+        "ls_fap": 8.091300774907743e-292,
+        "time_scale_note": "ZTF CSV provides HJD; converting UTC->TDB adds ~+69.184 s, while geometric HJD->BJD differs by up to ~4 s."
       }
     }
   },

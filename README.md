@@ -11,7 +11,7 @@ All numerical results, tables, and figures in [`paper/draft.md`](paper/draft.md)
 | Literature Harvesting (`literature/`) | Complete | 13 verified arXiv entries (`references.bib`, `sources.md`, raw Atom XML logs) |
 | TESS Light Curves (`data/raw/tess/`) | Partial | `BL Cam` (S19), `SX Phe` (S2), `CY Aqr` (S42) SPOC 2-min cadence; gaps documented |
 | ZTF Light Curve (`data/raw/ztf/`) | Partial | `BL Cam` ZTF `g`-band (`N=536`, `catflags=0`, `2,655.8 d`); `r`-band pending |
-| Gaia DR3 Catalog (`data/raw/gaia/`) | Partial | 5/6 comparison targets saved; `BL Cam` returned transient HTTP 503 during retry |
+| Gaia DR3 Catalog (`data/raw/gaia/`) | Complete | 6/6 targets saved (`BL Cam` included: `[M/H]=-2.16`, `RUWE=1.551`) |
 | Analysis Pipeline (`src/analyze_data.py`) | Complete | Produces `outputs/metrics.json`, processed CSVs, and 6 figures |
 | Paper Template (`paper/template.md`) | Complete | Includes inline `<!-- source: ... -->` traceability tags |
 | Limitations Audit (`paper/limitations.md`) | Complete | Explicitly audits missing sectors, cadence, crowding, and preliminary steps |

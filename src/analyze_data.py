@@ -203,16 +203,37 @@ def run_preliminary_prewhitening(t: np.ndarray, y_mmag: np.ndarray, fmin: float,
         omega = 2.0 * np.pi * f_peak
         resid = resid - (c_fit + amp_fit * np.sin(omega * t_rel + phase_fit))
 
-        # Check harmonic relationship to f0
+        # Check harmonic and pairwise combination relationships to previously extracted frequencies
         label = "independent_candidate"
         if i == 1:
             f0_ref = f_peak
             label = "f0_dominant"
         elif f0_ref is not None:
-            ratio = f_peak / f0_ref
-            nearest_int = round(ratio)
-            if nearest_int >= 2 and abs(ratio - nearest_int) < 0.015:
-                label = f"{nearest_int}*f0_harmonic"
+            matched = False
+            # Tight absolute tolerance for harmonics (<= 0.02 d^-1, ~half a 25-day Rayleigh bin)
+            for k in range(2, 6):
+                if abs(f_peak - k * f0_ref) <= 0.02:
+                    label = f"{k}*f0_harmonic"
+                    matched = True
+                    break
+            # Pairwise combination frequencies f_a +/- f_b among earlier peaks
+            if not matched:
+                for a_row in rows:
+                    for b_row in rows:
+                        if a_row["step"] > b_row["step"]:
+                            continue
+                        f_sum = a_row["frequency_cd"] + b_row["frequency_cd"]
+                        f_diff = abs(a_row["frequency_cd"] - b_row["frequency_cd"])
+                        if abs(f_peak - f_sum) <= 0.02:
+                            label = f"comb_candidate(f{a_row['step']}+f{b_row['step']})"
+                            matched = True
+                            break
+                        if a_row["step"] != b_row["step"] and abs(f_peak - f_diff) <= 0.02:
+                            label = f"comb_candidate(|f{a_row['step']}-f{b_row['step']}|)"
+                            matched = True
+                            break
+                    if matched:
+                        break
 
         rows.append(
             {
@@ -322,30 +343,32 @@ def analyze_ztf_bl_cam(path: Path, tess_f0: float | None) -> dict | None:
         best_f = float(freq[int(np.argmax(power))])
         best_p = 1.0 / best_f
         fap = float(ls.false_alarm_probability(power.max()))
+        t_min = float(t.min())
         summary["bands"][bcode] = {
             "n_obs": int(len(sub)),
-            "t_min": float(t.min()),
+            "t_min": t_min,
             "t_max": float(t.max()),
-            "baseline_days": float(t.max() - t.min()),
+            "baseline_days": float(t.max() - t_min),
             "mag_median": float(np.median(m)),
             "mag_std": float(np.std(m)),
             "ls_best_freq_20_30_cd": best_f,
             "ls_best_period_d": best_p,
             "ls_fap": fap,
+            "time_scale_note": "ZTF CSV provides HJD; converting UTC->TDB adds ~+69.184 s, while geometric HJD->BJD differs by up to ~4 s.",
         }
-        axes[0].scatter(t - t.min(), m, s=8, alpha=0.65, color=colors.get(bcode, "gray"), label=f"ZTF {bcode} (N={len(sub)})")
-        if tess_f0 is not None:
-            phase = ((t - t.min()) * tess_f0) % 1.0
-            axes[1].scatter(phase, m - np.median(m), s=10, alpha=0.6, color=colors.get(bcode, "gray"), label=f"ZTF {bcode}")
+        axes[0].scatter(t - t_min, m, s=8, alpha=0.65, color=colors.get(bcode, "gray"), label=f"ZTF {bcode} (N={len(sub)})")
+        # Fold using ZTF's own high-precision frequency over the 7.27-year baseline
+        phase = ((t - t_min) * best_f) % 1.0
+        axes[1].scatter(phase, m - np.median(m), s=10, alpha=0.6, color=colors.get(bcode, "gray"), label=f"ZTF {bcode} (f={best_f:.6f} d⁻¹)")
 
     axes[0].invert_yaxis()
     axes[0].set_xlabel(f"Time - t₀ ({time_col.upper()}, days)")
     axes[0].set_ylabel("Magnitude (mag)")
-    axes[0].set_title("BL Cam: ZTF g/r Light Curve (catflags = 0)")
+    axes[0].set_title("BL Cam: ZTF g-band Light Curve (catflags = 0)")
     axes[0].legend(frameon=False, fontsize=9)
 
     axes[1].invert_yaxis()
-    axes[1].set_xlabel("Pulsation Phase (folded at TESS f₀)")
+    axes[1].set_xlabel("Pulsation Phase (folded at ZTF own f₀)")
     axes[1].set_ylabel("Δmag (mag)")
     axes[1].set_title("BL Cam: ZTF Phase-Folded Light Curve")
     axes[1].legend(frameon=False, fontsize=9)
