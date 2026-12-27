@@ -35,7 +35,7 @@
 \begin{center}
 \begin{minipage}{0.92\textwidth}
 \noindent\textbf{Abstract.}
-We analyze TESS Sector~19 space-based photometry (2-min cadence, 24.94~d, 16,730 clean epochs), Zwicky Transient Facility $g$-band data (7.27~yr, 536 epochs), and Gaia DR3 astrometry to determine the pulsation spectrum, distance, and physical parameters of the extremely metal-poor SX Phoenicis star BL~Camelopardalis ($[\mathrm{M/H}] = -2.16$~dex). A Lomb--Scargle periodogram and fourth-order nonlinear Fourier fit ($K = 4$) give $f_0 = 25.5775 \pm 0.00002~\mathrm{d}^{-1}$ ($P_0 = 56.300$~min) and $A_1 = 94.9 \pm 0.1$~mmag, with symmetric $\Delta\chi^2 = +1$ uncertainties verified around a rescaled $\chi^2(\omega)$ scan. Simultaneous 10-mode pre-whitening recovers the radial fundamental mode, its harmonics, a close non-radial mode at $f_3 = 25.253~\mathrm{d}^{-1}$ ($f_3/f_1 = 0.9873$), and the combination $f_1 + f_3$. Timing of 597 TESS maxima reveals a $3.11 \pm 0.02$~d beat wave ($A = 34.7 \pm 2.5$~s) matching $1/(f_1 - f_3) = 3.08$~d. ZTF gives $f_{0,\mathrm{ZTF}} = 25.5768~\mathrm{d}^{-1}$, an amplitude ratio $A_{g,1}/A_{T,1} = 1.76 \pm 0.02$, and residual sidebands at $f_0 \pm 0.0069~\mathrm{d}^{-1}$ consistent with the known $144$~d binary orbit. Applying empirical extinction ($A_V = 0.74 \pm 0.10$~mag) relative to SX~Phe resolves a $+4.04\sigma$ discrepancy, bringing Period--Luminosity distances of $710 \pm 65$~pc (Cohen \& Sarajedini 2012) and $653 \pm 55$~pc (McNamara 2011) within $0.5\sigma$ of Gaia DR3 ($679 \pm 9$~pc). We derive $L = 4.3 \pm 0.7~L_\odot$, $R = 1.25 \pm 0.10~R_\odot$, $\bar{\rho} = 0.69 \pm 0.06~\bar{\rho}_\odot$, and $M_\star \approx 0.9\text{--}1.4~M_\odot$.
+We analyze TESS Sector~19 space-based photometry (2-min cadence, 24.94~d, 16,730 clean epochs), Zwicky Transient Facility $g$-band data (7.27~yr, 536 epochs), and Gaia DR3 astrometry to determine the pulsation spectrum, distance, and physical parameters of the extremely metal-poor SX Phoenicis star BL~Camelopardalis (${[\mathrm{M/H}]} = -2.16$~dex). A Lomb--Scargle periodogram and fourth-order nonlinear Fourier fit ($K = 4$) give $f_0 = 25.57748 \pm 0.00002~\mathrm{d}^{-1}$ ($P_0 = 56.300$~min) and $A_1 = 94.9 \pm 0.1$~mmag, with symmetric $\Delta\chi^2 = +1$ uncertainties verified around a rescaled $\chi^2(\omega)$ scan. Simultaneous 10-mode pre-whitening recovers the radial fundamental mode, its harmonics, a close non-radial mode at $f_3 = 25.253~\mathrm{d}^{-1}$ ($f_3/f_1 = 0.9873$), and the combination $f_1 + f_3$. Timing of 597 TESS maxima reveals a $3.11 \pm 0.02$~d beat wave ($A = 34.7 \pm 2.5$~s) matching $1/(f_1 - f_3) = 3.08$~d. ZTF gives $f_{0,\mathrm{ZTF}} = 25.5768~\mathrm{d}^{-1}$, an amplitude ratio $A_{g,1}/A_{T,1} = 1.76 \pm 0.02$, and residual sidebands at $f_0 \pm 0.0069~\mathrm{d}^{-1}$ consistent with the known $144$~d binary orbit. Applying empirical extinction ($A_V = 0.74 \pm 0.10$~mag) relative to SX~Phe resolves a $+4.04\sigma$ discrepancy, bringing Period--Luminosity distances of $710 \pm 65$~pc (Cohen \& Sarajedini 2012) and $653 \pm 55$~pc (McNamara 2011) within $0.5\sigma$ of Gaia DR3 ($679 \pm 9$~pc). We derive $L = 4.3 \pm 0.7~L_\odot$, $R = 1.25 \pm 0.10~R_\odot$, $\bar{\rho} = 0.69 \pm 0.06~\bar{\rho}_\odot$, and $M_\star \approx 0.9\text{--}1.4~M_\odot$.
 \end{minipage}
 \end{center}
 \vspace{1.2em}
@@ -438,6 +438,7 @@ Figure~\ref{fig:7} compares the phase-folded TESS light curves of BL~Cam, SX~Phe
 \caption{Homogeneous TESS 2-minute \texttt{PDCSAP\_FLUX} and $K = 4$ Fourier fit comparison for BL~Cam, SX~Phe, and CY~Aqr.}
 \label{tab:comp}
 \small
+\resizebox{\textwidth}{!}{%
 \begin{tabular}{@{}lrrrrrrrrr@{}}
 \toprule
 Star & Sector & $N$ & Baseline (d) & \texttt{CROWDSAP} & $f_0$ ($\mathrm{d}^{-1}$) & $P_0$ (min) & $A_1$ (mmag) & PTP (mmag) & $\chi^2_{\mathrm{red}}$ \\
@@ -446,7 +447,8 @@ BL Cam & 19 & 16730 & 24.94 & 0.8562 & $25.577477 \pm 0.000023$ & $56.29953 \pm 
 SX Phe &  2 & 18283 & 27.41 & 0.9996 & $18.193555 \pm 0.000038$ & $79.14891 \pm 0.00017$ & $141.76 \pm 0.35$ & 312.8 & 19987.2  \\
 CY Aqr & 42 &  9603 & 22.82 & 0.9984 & $16.383123 \pm 0.000012$ & $87.89533 \pm 0.00007$ & $196.17 \pm 0.19$ & 475.0 &    75.8  \\
 \bottomrule
-\end{tabular}
+\end{tabular}%
+}
 \end{table*}
 
 The three folded curves show distinct waveform morphologies and single-mode fit residuals:
