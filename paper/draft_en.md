@@ -1,9 +1,10 @@
 # Photometry, Asteroseismology, and Distance Determination of the Metal-Poor SX Phoenicis Variable BL Camelopardalis
 
-**Yali Beck**\*  
-<!-- TODO: confirm group co-authors (if any) and PI / corresponding author name and email before moving to LaTeX/REVTeX 4.2. The general TAU lab guide specifies equal-contribution footnotes for student authors and lists the supervising PI as last and corresponding author (e.g., Sara P. Gandelman for the general lab course; confirm for Astrophysics Lab). -->
+**Yali Beck**,\* **Shalev Messalem**,\* and **Ido Keinan**†  
+<!-- TODO: confirm corresponding author email for Ido Keinan before moving to LaTeX/REVTeX 4.2. -->
 *Department of Physics and Astronomy, Tel Aviv University, Tel Aviv, Israel*  
 \*These authors contributed equally to this work.  
+†Corresponding author / supervising PI.  
 December 2026
 
 ---
