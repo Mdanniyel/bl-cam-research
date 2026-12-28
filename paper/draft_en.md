@@ -1,10 +1,9 @@
 # Photometry, Asteroseismology, and Distance Determination of the Metal-Poor SX Phoenicis Variable BL Camelopardalis
 
-**Yali Beck**,\* **Shalev Messalem**,\* and **Ido Keinan**†  
-<!-- TODO: confirm corresponding author email for Ido Keinan before moving to LaTeX/REVTeX 4.2. -->
+**Yali Beck**\* and **Shalev Messalem**\*  
 *Department of Physics and Astronomy, Tel Aviv University, Tel Aviv, Israel*  
 \*These authors contributed equally to this work.  
-†Corresponding author / supervising PI.  
+*Instructor: Ido Keinan*  
 December 2026
 
 ---
@@ -79,9 +78,9 @@ Standard discrete Fourier transforms assume evenly spaced samples. Because both 
 
 High-amplitude radial pulsators exhibit asymmetric light curves with steeper rises than declines, requiring a truncated Fourier harmonic series of order $K$ relative to a reference epoch $t_{\mathrm{rel}} = t - t_0$:
 
-$$y(t_{\mathrm{rel}}) = B_0 + \sum_{k=1}^{K}\left[A_k \sin(k\omega t_{\mathrm{rel}}) + B_k \cos(k\omega t_{\mathrm{rel}})\right], \tag{8}$$
+$$y(t_{\mathrm{rel}}) = B_0 + \sum_{n=1}^{K}\left[A_n \sin(n\omega t_{\mathrm{rel}}) + B_n \cos(n\omega t_{\mathrm{rel}})\right], \tag{8}$$
 
-where $\omega = 2\pi f_0$ is the angular pulsation frequency, $B_0$ is the mean offset, and $(A_k, B_k)$ are the harmonic coefficients (harmonic amplitude $A_k^{\mathrm{tot}} = \sqrt{A_k^2 + B_k^2}$). The weighted fit minimizes
+where $\omega = 2\pi f_0$ is the angular pulsation frequency, $B_0$ is the mean offset, and $(A_n, B_n)$ are the harmonic coefficients (harmonic amplitude $A_n^{\mathrm{tot}} = \sqrt{A_n^2 + B_n^2}$). The weighted fit minimizes
 
 $$\chi^2 = \sum_{i=1}^{N}\left(\frac{y_i - y(t_i)}{\sigma_i}\right)^2, \qquad \chi^2_{\mathrm{red}} = \frac{\chi^2}{\nu}, \tag{9}$$
 
