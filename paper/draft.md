@@ -6,7 +6,7 @@
 
 ---
 
-## תקציר
+### תקציר
 
 <!-- source: outputs/metrics.json -->
 <!-- source: data/processed/comparison_summary.csv -->
