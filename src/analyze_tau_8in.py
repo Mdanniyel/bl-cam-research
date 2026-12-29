@@ -488,7 +488,7 @@ def main() -> None:
     ax1.set_title("Raw Background-Subtracted Counts (Uncorrected)")
     ax1.legend(frameon=False, fontsize=8, ncol=2, loc="upper left")
 
-    # Panel C: Differential calibrated light curve with Fourier K=3 overlay
+    # Panel C: Differential calibrated light curve with Fourier K=2 overlay (minimum BIC)
     ax2 = fig.add_subplot(gs[1, 0])
     t_dense = np.linspace(t.min(), t.max(), 800)
     ax2.errorbar(
@@ -497,16 +497,16 @@ def main() -> None:
         label=f"TAU 8-in (N={len(df)})",
     )
     ax2.plot(
-        (t_dense - t.min()) * 24.0, eval_fourier(fit_k3, t_dense),
+        (t_dense - t.min()) * 24.0, eval_fourier(fit_k2, t_dense),
         "-", color="#d62728", lw=1.7,
-        label=f"Fourier K=3 ($P={fit_k3['P0_min']:.2f}\\pm{fit_k3['sigma_P0_min']:.2f}$ min)",
+        label=f"Fourier K=2 ($P={fit_k2['P0_min']:.2f}\\pm{fit_k2['sigma_P0_min']:.2f}$ min)",
     )
     for tm in t_max_list:
         ax2.axvline((tm - t.min()) * 24.0, color="#555555", ls=":", lw=0.9, alpha=0.7)
     ax2.invert_yaxis()
     ax2.set_xlabel("Time since 17:02 UTC (hours)")
     ax2.set_ylabel(r"Differential $\Delta m$ (mmag)")
-    ax2.set_title(f"Differential Light Curve (RMS={fit_k3['rms_mmag']:.1f} mmag, $\\chi^2_{{\\rm red}}={fit_k3['chi2_red']:.2f}$)")
+    ax2.set_title(f"Differential Light Curve (RMS={fit_k2['rms_mmag']:.1f} mmag, $\\chi^2_{{\\rm red}}={fit_k2['chi2_red']:.2f}$)")
     ax2.legend(frameon=False, fontsize=8, loc="lower left")
 
     # Panel D: Comparison star stability + airmass curve
@@ -542,15 +542,15 @@ def main() -> None:
 
     # Align phase so phi=0 is maximum light
     phi_grid = np.linspace(0, 1, 500)
-    y_g = eval_fourier(fit_k3, t.min() + phi_grid / fit_k3["f0_cd"])
+    y_g = eval_fourier(fit_k2, t.min() + phi_grid / fit_k2["f0_cd"])
     phi_off = phi_grid[int(np.argmin(y_g))]
-    phase = (((t - t.min()) * fit_k3["f0_cd"]) - phi_off) % 1.0
+    phase = (((t - t.min()) * fit_k2["f0_cd"]) - phi_off) % 1.0
     phi_p = np.linspace(0, 2, 600)
-    y_p = eval_fourier(fit_k3, t.min() + (phi_p + phi_off) / fit_k3["f0_cd"])
+    y_p = eval_fourier(fit_k2, t.min() + (phi_p + phi_off) / fit_k2["f0_cd"])
 
     axR.errorbar(phase, delta_mmag, yerr=err_mmag, fmt=".", ms=4.2, color="#1f4e79", ecolor="#9ecae1", elinewidth=0.7, alpha=0.82, label="TAU 8-in (clear c1)")
     axR.errorbar(phase + 1.0, delta_mmag, yerr=err_mmag, fmt=".", ms=4.2, color="#1f4e79", ecolor="#9ecae1", elinewidth=0.7, alpha=0.82)
-    axR.plot(phi_p, y_p, "-", color="#d62728", lw=1.9, label=f"Fourier K=3 ($A_1={fit_k3['amps_mmag'][0]:.1f}$ mmag)")
+    axR.plot(phi_p, y_p, "-", color="#d62728", lw=1.9, label=f"Fourier K=2 ($A_1={fit_k2['amps_mmag'][0]:.1f}$ mmag)")
     axR.invert_yaxis()
     axR.set_xlim(0, 2)
     axR.set_xlabel("Pulsation Phase (aligned at max light)")
