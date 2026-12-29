@@ -216,7 +216,7 @@ Figure 2 shows the $q = 5$ Lomb–Scargle periodogram (Section 2.3) and phase-fo
 
 ![TAU 8-inch Lomb-Scargle periodogram peaking at 26.60 d^-1 and phase-folded light curve overlaid with K = 2 Fourier fit.](../outputs/figures/fig9_tau_8in_period_phase.png)
 
-**Figure 2.** *Left:* $q = 5$ Lomb–Scargle periodogram of the $2.25\;\mathrm{hr}$ TAU 8-inch light curve, peaking at $26.60\;\mathrm{d}^{-1}$ (dotted green) inside the broad $10.67\;\mathrm{d}^{-1}$ Rayleigh lobe around the TESS frequency $25.577\;\mathrm{d}^{-1}$ (dashed red). *Right:* two-cycle phase-folded differential curve covering $2.4$ cycles with the $K = 2$ Fourier model ($A_1 = 140.5\;\mathrm{mmag}$, solid red; existing PNG still shows $K = 3$ pending regeneration).
+**Figure 2.** *Left:* $q = 5$ Lomb–Scargle periodogram of the $2.25\;\mathrm{hr}$ TAU 8-inch light curve, peaking at $26.60\;\mathrm{d}^{-1}$ (dotted green) inside the broad $10.67\;\mathrm{d}^{-1}$ Rayleigh lobe around the TESS frequency $25.577\;\mathrm{d}^{-1}$ (dashed red). *Right:* two-cycle phase-folded differential curve covering $2.4$ cycles with the $K = 2$ Fourier model ($A_1 = 140.5\;\mathrm{mmag}$, solid red).
 
 **Table 3.** Weighted nonlinear Fourier model selection for the TAU 8-inch clear-filter (`c1`) light curve ($N = 161$, 2016 November 23). Asterisk (\*) marks the minimum-BIC and minimum-$\chi^2_{\mathrm{red}}$ model ($K = 2$).
 
