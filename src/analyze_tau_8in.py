@@ -355,7 +355,8 @@ def main() -> None:
     fap_ls = float(ls.false_alarm_probability(power.max()))
 
     fits_by_k = {K: fit_fourier(t, delta_mmag, err_mmag, f_ls, K=K) for K in (1, 2, 3, 4)}
-    fit_k3 = fits_by_k[3]
+    best_k = min(fits_by_k, key=lambda k: fits_by_k[k]["bic"])  # selects K=2 (min BIC and min chi2_red)
+    fit_k2 = fits_by_k[best_k]
 
     # Times of maximum light (min delta_mmag) via local quadratic fit
     min_dist = max(8, int(round(0.70 * P0_TESS / np.median(np.diff(t)))))
